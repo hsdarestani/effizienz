@@ -392,4 +392,51 @@ jobs:
             curl -kfsS --resolve "es-effizienz.de:443:$STRATO_HOST" "https://es-effizienz.de/api/contact/health" >/dev/null
           fi
 
-          echo 'Effizienz production deployment passed all smoke tests.'
+          echo 'Checking removal of former partner references on production...'
+          for path in / /ueber-uns/ /kontakt/ /impressum/ /datenschutz/ /site.js; do
+            page="$(curl -fsS --resolve "es-effizienz.de:443:$STRATO_HOST" "https://es-effizienz.de${path}")"
+            if printf '%s' "$page" | grep -Ei 'Güler|Gueler|IMG_6826|IMG_6828' >/dev/null; then
+              echo "Former partner reference remains at $path" >&2
+              exit 1
+            fi
+          done
+          for path in / /ueber-uns/ /kontakt/ /impressum/ /datenschutz/; do
+            page="$(curl -fsS --resolve "es-effizienz.de:443:$STRATO_HOST" "https://es-effizienz.de${path}")"
+            printf '%s' "$page" | grep -F 'Ahmet Tekin' >/dev/null
+          done
+          for file in IMG_6826.jpg IMG_6826.HEIC IMG_6828.jpg IMG_6828.HEIC; do
+            status="$(curl -sS -o /dev/null -w '%{http_code}' --resolve "es-effizienz.de:443:$STRATO_HOST" "https://es-effizienz.de/$file")"
+            if [ "$status" != "404" ]; then
+              echo "Unexpected status $status for removed portrait $file" >&2
+              exit 1
+            fi
+          done
+          echo 'Effizienz website deployment passed all static and HTTP service smoke tests.'
+
+      - name: Check upstream SMTP authentication separately
+        continue-on-error: true
+        env:
+          STRATO_HOST: ${{ secrets.STRATO_HOST }}
+          STRATO_PORT: ${{ secrets.STRATO_PORT }}
+        run: |
+          set -euo pipefail
+          PORT="${STRATO_PORT:-22}"
+          ssh -i ~/.ssh/effizienz_strato -p "$PORT" \
+            -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            "root@$STRATO_HOST" 'bash -s' <<'REMOTE'
+          set -euo pipefail
+          if [ ! -f /etc/effizienz-mail.json ]; then
+            echo 'SMTP configuration missing.'
+            exit 1
+          fi
+          timeout 45s runuser -u effizienz-mail -- python3 - <<'PY'
+          import runpy
+          api = runpy.run_path('/opt/effizienz-mail/contact_api.py')
+          try:
+              api['verify_smtp'](api['load_config']())
+          except Exception as exc:
+              print(f'SMTP authentication unavailable: {type(exc).__name__}', flush=True)
+              raise SystemExit(1)
+          print('SMTP authentication OK; no email was sent.', flush=True)
+          PY
+          REMOTE

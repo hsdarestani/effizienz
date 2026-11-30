@@ -193,9 +193,10 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == '__main__':
-    config = load_config()
-    verify_smtp(config)
-    print(f'SMTP authentication OK for {config["smtp_user"]}', flush=True)
+    # A temporary upstream SMTP outage must not crash the HTTP service.
+    # Each real submission authenticates before sending and reports failure honestly.
+    load_config()
+    print('Contact mail configuration loaded; SMTP authentication is checked when sending.', flush=True)
     httpd = ThreadingHTTPServer((HOST, PORT), Handler)
     print(f'Effizienz contact API listening on {HOST}:{PORT}', flush=True)
     httpd.serve_forever()
