@@ -61,7 +61,7 @@ body:not([data-page="home"]) main .page-hero .hero-copy h1{
 
 /* About hero uses the supplied branded Frankfurt artwork. */
 body[data-page="ueber-uns"] .page-hero .cinematic-media{
-  background:url('/ueber-uns.png') center/cover no-repeat!important;
+  background:url('/IMG_6831.JPG') center/cover no-repeat!important;
 }
 body[data-page="ueber-uns"] .page-hero .cinematic-media>img{
   opacity:1!important;

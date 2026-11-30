@@ -88,3 +88,9 @@ body[data-page="ueber-uns"] .page-hero .hero-aside > .about-photo-panel{position
 body[data-page="ueber-uns"] .page-hero .hero-aside > .about-photo-panel:before,
 body[data-page="ueber-uns"] .page-hero .hero-aside > .about-photo-panel:after{display:none!important}
 body[data-page="ueber-uns"] .page-hero .hero-aside > .about-photo-panel > .about-work-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:50% 0%!important;transform:none!important}
+
+/* Single managing director */
+.company-portraits{grid-template-columns:1fr!important}
+.company-portraits figure:only-child img{object-position:center 17%!important;transform:none!important;opacity:.46!important}
+.company-contact-grid>span:only-of-type{grid-column:1/-1;border-right:0!important;border-top:0!important;font-weight:700!important}
+body[data-page="ueber-uns"] .team-card:only-child .team-photo img{object-position:center 17%!important;top:0!important;transform:none!important}

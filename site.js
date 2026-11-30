@@ -2,7 +2,7 @@ const ensureCss=(href,id)=>{if(!document.getElementById(id)){const l=document.cr
 ensureCss('/editorial.css?v=20260907e','editorial-css');
 ensureCss('/signature.css?v=20260907d','signature-css');
 ensureCss('/velocity.css?v=20260907a','velocity-css');
-ensureCss('/hero-fix.css?v=20260910i','hero-fix-css');
+ensureCss('/hero-fix.css?v=20261130','hero-fix-css');
 ensureCss('/contact-fix.css?v=20260910d','contact-fix-css');
 
 const path=location.pathname.replace(/^\/+|\/+$/g,'');
@@ -26,7 +26,7 @@ const IMG={
   workInterior:'/IMG_6835.JPG',
   workDemolition:'/IMG_6837.JPG',
   workGarden:'/IMG_6845.PNG',
-  aboutHero:'/ueber-uns.png',
+  aboutHero:'/IMG_6831.JPG',
   architecture:'https://images.unsplash.com/photo-1776655890108-b8b0a8f3b5cf?auto=format&fit=crop&q=88&w=2200',
   property:'https://images.unsplash.com/photo-1759355787286-f1c5fd456a0d?auto=format&fit=crop&q=88&w=2200',
   garden:'https://images.unsplash.com/photo-1766603636671-484c4911a84b?auto=format&fit=crop&q=88&w=2200',
@@ -52,7 +52,7 @@ const pageVisual={
   winterdienst:{hero:'winter',alt:'Winterdienst und Schneeräumung als Symbolbild'},
   umzug:{hero:'move',alt:'Umzug und Transport als Symbolbild'},
   'garten-landschaftsbau':{hero:'workGarden',alt:'Außenanlage aus einem Projekt von ES Effizienz Services'},
-  'ueber-uns':{hero:'aboutHero',alt:'ES Effizienz Services vor der Frankfurter Skyline'},
+  'ueber-uns':{hero:'aboutHero',alt:'Objekt und Außenbereich aus einem Projekt von ES Effizienz Services'},
   referenzen:{hero:'workInterior',alt:'Projektaufnahme von ES Effizienz Services'},
   faq:{hero:'architecture',alt:'Modernes Objekt als Symbolbild'},
   kontakt:{hero:'garden',alt:'Gepflegtes Objekt als Symbolbild'}
@@ -326,12 +326,6 @@ linkExistingFacebookPlaceholders();
 requestAnimationFrame(linkExistingFacebookPlaceholders);
 
 function applyLatestScreenshotFeedback(){
-  if(page==='home'){
-    const people=document.querySelectorAll('.company-contact-grid>span');
-    if(people[0])people[0].textContent='Can Güler · Projektleiter & Vertrieb';
-    if(people[1])people[1].textContent='Niku Güler · Geschäftsführung';
-    if(people[2])people[2].textContent='Ahmet Tekin · Geschäftsführung';
-  }
   if(page==='kontakt'){
     const methods=document.querySelector('.contact-methods');
     if(methods&&!methods.querySelector('a[href*="facebook.com"]')){

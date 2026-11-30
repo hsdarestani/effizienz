@@ -290,3 +290,7 @@ body[data-page="ueber-uns"] .page-hero .hero-aside .about-photo-panel .about-wor
   object-fit:cover!important;
   object-position:center top!important;
 }
+
+/* Keep the sole director centered at all widths. */
+body[data-page="ueber-uns"] .dark-section .cards{grid-template-columns:minmax(0,460px)!important;justify-content:center!important}
+body[data-page="ueber-uns"] .dark-section .cards .team-card:only-child{width:100%!important;grid-column:1/-1!important}
