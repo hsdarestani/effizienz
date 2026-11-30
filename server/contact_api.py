@@ -33,10 +33,44 @@ def load_config():
     return data
 
 
-def verify_smtp(config):
+def connect_smtp(config):
+    """Authenticate over verified TLS; retry only before any message is sent."""
+    host = config['smtp_host']
+    primary = int(config['smtp_port'])
+    ports = [primary]
+    if host.lower().rstrip('.') == 'smtps.udag.de' and primary in (465, 587):
+        ports.append(587 if primary == 465 else 465)
     context = ssl.create_default_context()
-    with smtplib.SMTP_SSL(config['smtp_host'], int(config['smtp_port']), timeout=20, context=context) as smtp:
-        smtp.login(config['smtp_user'], config['smtp_password'])
+    for port in ports:
+        smtp = None
+        try:
+            if port == 465:
+                smtp = smtplib.SMTP_SSL(host, port, timeout=10, context=context)
+            elif port == 587:
+                smtp = smtplib.SMTP(host, port, timeout=10)
+                smtp.ehlo()
+                smtp.starttls(context=context)
+                smtp.ehlo()
+            else:
+                raise ValueError('Unsupported SMTP TLS port')
+            smtp.login(config['smtp_user'], config['smtp_password'])
+            print(f'SMTP authentication OK on port {port}', flush=True)
+            return smtp
+        except (smtplib.SMTPServerDisconnected, TimeoutError, ConnectionError) as exc:
+            if smtp is not None:
+                smtp.close()
+            print(f'SMTP transport failed on port {port}: {type(exc).__name__}', flush=True)
+            if port == ports[-1]:
+                raise
+        except Exception:
+            if smtp is not None:
+                smtp.close()
+            raise
+
+
+def verify_smtp(config):
+    smtp = connect_smtp(config)
+    smtp.close()
 
 
 def clean(value, max_len):
@@ -117,11 +151,13 @@ def send_mail(config, payload):
 </div></div></body></html>'''
     confirmation.add_alternative(confirmation_html, subtype='html')
 
-    context = ssl.create_default_context()
-    with smtplib.SMTP_SSL(config['smtp_host'], int(config['smtp_port']), timeout=20, context=context) as smtp:
-        smtp.login(config['smtp_user'], config['smtp_password'])
+    smtp = connect_smtp(config)
+    try:
+        # Never retry after beginning message delivery: avoid duplicate customer inquiries.
         smtp.send_message(admin)
         smtp.send_message(confirmation)
+    finally:
+        smtp.close()
 
 
 class Handler(BaseHTTPRequestHandler):

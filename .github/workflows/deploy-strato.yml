@@ -21,6 +21,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Test SMTP TLS transport
+        run: python3 -m unittest discover -s server -p 'test_*.py' -v
+
       - name: Prepare production build
         run: |
           set -euo pipefail
@@ -429,7 +432,7 @@ jobs:
             echo 'SMTP configuration missing.'
             exit 1
           fi
-          timeout 45s runuser -u effizienz-mail -- python3 - <<'PY'
+          timeout 60s runuser -u effizienz-mail -- python3 - <<'PY'
           import runpy
           api = runpy.run_path('/opt/effizienz-mail/contact_api.py')
           try:
