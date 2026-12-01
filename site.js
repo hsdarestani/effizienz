@@ -9,14 +9,9 @@ const path=location.pathname.replace(/^\/+|\/+$/g,'');
 const page=path||'home';
 document.body.dataset.page=page;
 
-const PHONE='+491622150164';
-const PHONE_LABEL='0162 / 2150164';
-const LANDLINE='+4961815039675';
-const LANDLINE_LABEL='06181 / 503 96 75';
 const EMAIL='info@es-effizienz.de';
 const INSTAGRAM='https://www.instagram.com/es_effizienz_services/';
 const FACEBOOK='https://www.facebook.com/share/1DoPkc8UnS/?mibextid=wwXIfr';
-const WHATSAPP='https://wa.me/491622150164?text=Hallo%20ES%20Effizienz%20Services%2C%20ich%20m%C3%B6chte%20eine%20Anfrage%20stellen.';
 const SITE='https://effizienz.pages.dev';
 
 const IMG={
@@ -99,11 +94,9 @@ function enhanceSeo(){
     schema.textContent=JSON.stringify({
       '@context':'https://schema.org','@type':['LocalBusiness','HomeAndConstructionBusiness'],
       name:'ES Effizienz Services UG (haftungsbeschränkt)',url:SITE+'/',image:SITE+'/SAVE_20260907_190136.jpg',logo:SITE+'/Picture2.png',
-      telephone:[LANDLINE,PHONE],email:EMAIL,priceRange:'€€',
-      address:{'@type':'PostalAddress',streetAddress:'In der Aue 22',postalCode:'63486',addressLocality:'Bruchköbel',addressCountry:'DE'},
+      email:EMAIL,priceRange:'€€',
       areaServed:[{'@type':'Place',name:'Rhein-Main-Gebiet'},{'@type':'Country',name:'Deutschland'}],
       sameAs:[INSTAGRAM],
-      contactPoint:[{'@type':'ContactPoint',telephone:LANDLINE,contactType:'customer service',availableLanguage:['de']},{'@type':'ContactPoint',telephone:PHONE,contactType:'mobile',availableLanguage:['de']},{'@type':'ContactPoint',url:WHATSAPP,contactType:'customer service',availableLanguage:['de']}],
       hasOfferCatalog:{'@type':'OfferCatalog',name:'Leistungen',itemListElement:['Umzug','Entrümpelung und Haushaltsauflösung','Hausmeister- und Gebäudeservice','Gartenpflege und Außenanlagen','Winterdienst','Abbrucharbeiten'].map(name=>({'@type':'Offer',itemOffered:{'@type':'Service',name}}))}
     });
     document.head.appendChild(schema);
@@ -146,7 +139,7 @@ function addTrustStrip(){
   const hero=document.querySelector('.page-hero');
   if(!hero||document.querySelector('.lux-strip')||['impressum','datenschutz'].includes(page))return;
   const strip=document.createElement('section');strip.className='lux-strip';
-  strip.innerHTML=`<div class="lux-strip__inner"><div class="lux-strip__item"><small>Einsatzgebiet</small><strong>Rhein-Main</strong></div><div class="lux-strip__item"><small>Aufträge</small><strong>Deutschlandweit</strong></div><div class="lux-strip__item"><small>Telefon · Mobil</small><strong>${LANDLINE_LABEL}<br>${PHONE_LABEL}</strong></div><div class="lux-strip__item"><small>Prinzip</small><strong>Alles aus einer Hand</strong></div></div>`;
+  strip.innerHTML=`<div class="lux-strip__inner"><div class="lux-strip__item"><small>Einsatzgebiet</small><strong>Rhein-Main</strong></div><div class="lux-strip__item"><small>Aufträge</small><strong>Deutschlandweit</strong></div><div class="lux-strip__item"><small>Prinzip</small><strong>Alles aus einer Hand</strong></div></div>`;
   hero.after(strip);
 }
 addTrustStrip();
@@ -223,7 +216,7 @@ makeServicePoster();
 function addContactSocials(){
   const panel=document.querySelector('.contact-panel');if(!panel||panel.querySelector('.social-quick'))return;
   const box=document.createElement('div');box.className='social-quick';
-  box.innerHTML=`<a href="tel:${PHONE}" aria-label="ES Effizienz Services anrufen">Anrufen</a><a href="${WHATSAPP}" target="_blank" rel="noopener" aria-label="ES Effizienz Services über WhatsApp kontaktieren">WhatsApp</a><a href="${INSTAGRAM}" target="_blank" rel="noopener" aria-label="ES Effizienz Services auf Instagram">Instagram</a><a href="${FACEBOOK}" target="_blank" rel="noopener" aria-label="ES Effizienz Services auf Facebook">Facebook</a>`;
+  box.innerHTML=`<a href="${INSTAGRAM}" target="_blank" rel="noopener" aria-label="ES Effizienz Services auf Instagram">Instagram</a><a href="${FACEBOOK}" target="_blank" rel="noopener" aria-label="ES Effizienz Services auf Facebook">Facebook</a>`;
   panel.querySelector('.contact-methods')?.after(box);
 }
 addContactSocials();
@@ -231,7 +224,7 @@ addContactSocials();
 function addDock(){
   if(document.querySelector('.velocity-dock')||['impressum','datenschutz'].includes(page))return;
   const dock=document.createElement('div');dock.className='velocity-dock';dock.setAttribute('aria-label','Schnellkontakt');
-  dock.innerHTML=`<a data-action="facebook" href="${FACEBOOK}" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M13.7 22v-9h3l.45-3.5H13.7V7.27c0-1.01.28-1.7 1.73-1.7h1.85V2.44c-.32-.04-1.42-.14-2.7-.14-2.67 0-4.5 1.63-4.5 4.63V9.5H7v3.5h3.08v9h3.62Z"/></svg></a><a data-action="instagram" href="${INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1"/></svg></a><a data-action="whatsapp" href="${WHATSAPP}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.5L3 20.6l1.3-4.7A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="M8.3 7.4c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.8 1.9c.1.3.1.5-.1.7l-.7.9c-.2.2-.2.4 0 .7.6 1.1 1.6 2.1 2.7 2.7.3.2.5.2.7 0l.9-1c.2-.2.4-.3.7-.1l1.9.9c.3.1.4.3.4.5 0 .3-.1 1.5-.7 2-.6.5-1.4.8-2.2.6-1.3-.2-3-.9-5-2.7-1.5-1.5-2.4-3.2-2.7-4.5-.2-.8.1-1.7.6-2.2Z"/></svg></a><a data-action="call" href="tel:${PHONE}" aria-label="Anrufen" title="Anrufen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.8 9.4 6c.5.6.5 1.4.1 2l-1.3 1.8a15.5 15.5 0 0 0 6 6l1.8-1.3c.6-.4 1.4-.4 2 .1l3.2 2.8c.5.4.7 1.1.5 1.8l-.6 2.1c-.2.7-.8 1.2-1.5 1.3-4.4.6-9.2-1.6-12.9-5.3S.8 8.8 1.4 4.4c.1-.7.6-1.3 1.3-1.5l2.1-.6c.7-.2 1.4 0 1.8.5Z"/></svg></a>`;
+  dock.innerHTML=`<a data-action="facebook" href="${FACEBOOK}" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M13.7 22v-9h3l.45-3.5H13.7V7.27c0-1.01.28-1.7 1.73-1.7h1.85V2.44c-.32-.04-1.42-.14-2.7-.14-2.67 0-4.5 1.63-4.5 4.63V9.5H7v3.5h3.08v9h3.62Z"/></svg></a><a data-action="instagram" href="${INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1"/></svg></a>`;
   document.body.append(dock);
 }
 addDock();
@@ -276,22 +269,6 @@ function applyCustomerFeedback(){
     const formBtn=document.querySelector('.page-hero .hero-actions .btn.dark[href="/kontakt/"]');
     if(formBtn)formBtn.textContent='Kontaktformular';
   }
-
-  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-  const textNodes=[];while(walker.nextNode())textNodes.push(walker.currentNode);
-  textNodes.forEach(n=>{if(n.nodeValue.includes('Festnetz'))n.nodeValue=n.nodeValue.replace(/Festnetz/g,'Telefon')});
-
-  let layer=document.querySelector('.phone-choice-layer');
-  if(!layer){
-    layer=document.createElement('div');layer.className='phone-choice-layer';layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-label','Telefonnummer wählen');
-    layer.innerHTML=`<div class="phone-choice-card"><small>Direkt anrufen</small><h3>Telefonnummer wählen</h3><div class="phone-choice-options"><a href="tel:${LANDLINE}">Telefon <span>${LANDLINE_LABEL}</span></a><a href="tel:${PHONE}">Mobil <span>${PHONE_LABEL}</span></a></div><button class="phone-choice-close" type="button">Schließen</button></div>`;
-    document.body.append(layer);
-    layer.addEventListener('click',e=>{if(e.target===layer||e.target.closest('.phone-choice-close'))layer.classList.remove('open')});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')layer.classList.remove('open')});
-  }
-  const openPhoneChoice=e=>{e.preventDefault();layer.classList.add('open');layer.querySelector('.phone-choice-options a')?.focus()};
-  document.querySelectorAll('.hero-actions .btn[href^="tel:"],.cta .btn[href^="tel:"]').forEach(a=>{a.textContent='Telefon';a.removeAttribute('href');a.setAttribute('role','button');a.setAttribute('tabindex','0');a.classList.add('phone-choice-trigger');a.addEventListener('click',openPhoneChoice);a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();layer.classList.add('open')}})});
-  document.querySelectorAll('.velocity-dock [data-action="call"]').forEach(a=>{a.addEventListener('click',openPhoneChoice)});
 
   const footerLinks=document.querySelector('.footer-links');
   if(footerLinks){
@@ -351,8 +328,6 @@ function applyLatestScreenshotFeedback(){
 applyLatestScreenshotFeedback();
 
 function normalizeActions(){
-  document.querySelectorAll(`a[href="tel:${PHONE}"],a[href="tel:+491622150164"]`).forEach(a=>{if(!a.getAttribute('aria-label'))a.setAttribute('aria-label','ES Effizienz Services mobil anrufen')});
-  document.querySelectorAll(`a[href="tel:${LANDLINE}"],a[href="tel:+4961815039675"]`).forEach(a=>{if(!a.getAttribute('aria-label'))a.setAttribute('aria-label','ES Effizienz Services Telefon anrufen')});
   document.querySelectorAll(`a[href="mailto:${EMAIL}"]`).forEach(a=>{if(!a.getAttribute('aria-label'))a.setAttribute('aria-label','E-Mail an ES Effizienz Services senden')});
   document.querySelectorAll('a[target="_blank"]').forEach(a=>{const rel=new Set((a.getAttribute('rel')||'').split(/\s+/).filter(Boolean));rel.add('noopener');a.setAttribute('rel',[...rel].join(' '))});
 }

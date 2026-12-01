@@ -72,6 +72,7 @@
       const dock=document.querySelector('.velocity-dock');
       if(!dock)return;
 
+      dock.querySelectorAll('[data-action="whatsapp"], [data-action="call"]').forEach(a=>a.remove());
       ensureSocial(dock,'instagram',INSTAGRAM,'Instagram');
       ensureSocial(dock,'facebook',FACEBOOK,'Facebook');
 
@@ -80,7 +81,7 @@
       dock.style.setProperty('opacity','1','important');
 
       // Requested visible order: Facebook, Instagram, then the remaining actions.
-      ['facebook','instagram','whatsapp','call'].forEach(action=>{
+      ['facebook','instagram'].forEach(action=>{
         const item=dock.querySelector(`[data-action="${action}"]`);
         if(item)dock.append(item);
       });

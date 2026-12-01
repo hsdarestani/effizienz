@@ -52,6 +52,11 @@ jobs:
 
           rm -f dist/_headers
 
+          if grep -RiE '215[[:space:]]?0164|503[[:space:]]?96[[:space:]]?75|In der Aue|63486|Güler|Gueler|IMG_6826|IMG_6828' dist --include='*.html' --include='*.js' --include='*.xml' --include='*.json'; then
+            echo 'Removed public contact or partner references remain in build.' >&2
+            exit 1
+          fi
+
           if grep -R 'https://effizienz.pages.dev' dist --include='*.html' --include='*.xml' --include='*.txt' --include='*.js'; then
             echo 'Old Cloudflare production URLs remain in deploy output.' >&2
             exit 1
@@ -224,6 +229,7 @@ jobs:
               }
 
               location / {
+                  add_header Cache-Control "no-cache, must-revalidate" always;
                   try_files $uri $uri/ $uri/index.html =404;
               }
 
@@ -263,6 +269,7 @@ jobs:
               }
 
               location / {
+                  add_header Cache-Control "no-cache, must-revalidate" always;
                   try_files $uri $uri/ $uri/index.html =404;
               }
 
@@ -396,9 +403,9 @@ jobs:
           fi
 
           echo 'Checking removal of former partner references on production...'
-          for path in / /ueber-uns/ /kontakt/ /impressum/ /datenschutz/ /site.js; do
+          for path in / /ueber-uns/ /kontakt/ /impressum/ /datenschutz/ /leistungen/ /hausmeisterservice/ /abriss-entruempelung/ /winterdienst/ /umzug/ /garten-landschaftsbau/ /referenzen/ /faq/ /site.js /social-dock-fix.js; do
             page="$(curl -fsS --resolve "es-effizienz.de:443:$STRATO_HOST" "https://es-effizienz.de${path}")"
-            if printf '%s' "$page" | grep -Ei 'Güler|Gueler|IMG_6826|IMG_6828' >/dev/null; then
+            if printf '%s' "$page" | grep -Ei 'Güler|Gueler|IMG_6826|IMG_6828|215[[:space:]]?0164|503[[:space:]]?96[[:space:]]?75|In der Aue|63486' >/dev/null; then
               echo "Former partner reference remains at $path" >&2
               exit 1
             fi
